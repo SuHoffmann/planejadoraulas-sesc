@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejador Inteligente de Aulas - SESC</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+ <div class="brand">
+  <!-- Logo: troque o arquivo logo-sesc.png pela versão oficial em alta resolução, se tiver -->
+  <span class="logo-box"><img src="logo-sesc.png" alt="Logo do Sesc" onerror="this.parentNode.style.display='none'"></span>
+  <h1>Planejador Inteligente de Aulas - SESC</h1>
+ </div>
+</header>
+<main>
+<!-- ===== FORMULÁRIO ===== -->
+<form id="form" class="card" onsubmit="gerar(event)">
+
+ <!-- Escolha da modalidade -->
+ <div class="modos" role="group" aria-label="Modalidade da aula">
+  <button type="button" class="modo ativo" data-modo="pilates" aria-pressed="true">AULAS PILATES</button>
+  <button type="button" class="modo" data-modo="funcional" aria-pressed="false">AULAS FUNCIONAL</button>
+ </div>
+
+ <!-- Identificação do professor -->
+ <h2>Identificação do professor</h2>
+ <div class="grid2">
+  <div><label for="prof">Nome do professor</label>
+   <input type="text" id="prof" maxlength="80" required autocomplete="off" placeholder="Nome completo"></div>
+  <div><label for="idprof">ID do professor</label>
+   <input type="text" id="idprof" maxlength="30" required autocomplete="off" placeholder="Ex.: matrícula ou código"></div>
+ </div>
+
+ <!-- Cabeçalho da turma (sem dados de alunos) -->
+ <h2 class="sep">Cabeçalho da turma</h2>
+ <div class="grid2">
+  <div><label for="turma">Nome da turma</label>
+   <input type="text" id="turma" maxlength="60" autocomplete="off" placeholder="Ex.: Turma A - Manhã"></div>
+  <div><label for="data">Data da aula</label>
+   <input type="date" id="data"></div>
+  <div><label for="hora">Horário</label>
+   <input type="time" id="hora"></div>
+ </div>
+
+ <h2 class="sep">Configuração da aula</h2>
+ <div class="grid2">
+  <div><label for="perfil">Perfil da turma</label>
+   <select id="perfil"></select></div>
+  <div><label for="foco">Foco principal da aula</label>
+   <select id="foco"></select></div>
+  <div><label for="dur">Duração da aula</label>
+   <select id="dur"><option value="45">45 minutos</option><option value="50">50 minutos</option><option value="60">60 minutos</option></select></div>
+ </div>
+
+ <!-- Equipamentos: o que a unidade tem x o que será usado hoje -->
+ <h2 class="sep">Equipamentos</h2>
+ <label>Equipamentos que a unidade tem <span class="dica">(marque uma vez; o navegador lembra)</span></label>
+ <div class="chk" id="equipsDisp"></div>
+ <label>Quero usar hoje <span class="dica">(aparecem só os que a unidade tem; desmarque o que não quiser)</span></label>
+ <div class="chk" id="equipsHoje"></div>
+ <label for="equipOutros">Outros equipamentos (texto livre)</label>
+ <input type="text" id="equipOutros" maxlength="120" autocomplete="off" placeholder="Ex.: bastão, bosu, escada de agilidade">
+ <p class="nota">Os "outros equipamentos" aparecem no plano e no prompt, mas os exercícios sugeridos usam apenas os equipamentos marcados na lista.</p>
+
+ <h2 class="sep">Restrições da turma</h2>
+ <label>Restrições ou cuidados especiais na turma</label>
+ <div class="chk" id="restr">
+  <label><input type="checkbox" value="lomb"> Lombalgia / Hérnia de disco</label>
+  <label><input type="checkbox" value="cerv"> Cervicalgia</label>
+  <label><input type="checkbox" value="hiper"> Hipertensão controlada</label>
+  <label><input type="checkbox" value="equil"> Limitação de equilíbrio</label>
+  <label><input type="checkbox" value="gest"> Gestantes</label>
+  <label><input type="checkbox" value="none" checked> Nenhuma restrição específica</label>
+ </div>
+ <label for="livre">Outras observações (texto livre)</label>
+ <textarea id="livre" rows="2" placeholder="Ex.: osteoporose, dor no joelho, dor no ombro..."></textarea>
+ <button class="big" type="submit">Gerar Plano de Aula</button>
+</form>
+
+<!-- ===== RESULTADO ===== -->
+<section id="out" class="hidden"></section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

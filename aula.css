@@ -1,0 +1,38 @@
+/* ===== Modo Aula: tela grande, fácil de ler à distância ===== */
+body.aula{--escala:1}
+.topo p{margin:4px 0}
+.ctrl-topo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+label.opt{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin:0;background:var(--sage-l);padding:7px 12px;border-radius:10px;cursor:pointer}
+details.alert summary{cursor:pointer;font-weight:700;color:#a3560f;font-size:1.05rem}
+details.alert ul{margin:10px 0 6px}
+
+/* Etapa atual */
+.palco{text-align:center}
+.etapa-tipo{display:inline-block;padding:4px 16px;border-radius:20px;font-weight:700;font-size:calc(.9rem*var(--escala));color:#fff}
+.t-a{background:#6f9a82}.t-p{background:var(--pet)}.t-c{background:#7a8fb0}
+.contagem{margin:8px 0 0;color:#5b7a73;font-size:calc(.9rem*var(--escala))}
+.palco h2{font-size:calc(1.7rem*var(--escala));margin:8px 0 4px;color:var(--pet2)}
+.relogio{font-size:calc(5rem*var(--escala));font-weight:800;font-variant-numeric:tabular-nums;color:var(--pet);line-height:1.1;margin:8px 0}
+.relogio.fim{color:#c0392b;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.35}}
+.barra{height:12px;background:var(--sage-l);border-radius:8px;overflow:hidden;margin:8px 0 16px}
+.barra span{display:block;height:100%;width:0;background:var(--sage);transition:width .25s linear}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.ctrl button{font-size:calc(1.05rem*var(--escala));padding:14px 22px}
+.prox{color:#5b7a73;font-size:calc(.95rem*var(--escala));margin:6px 0}
+#detalhes{text-align:left;max-width:760px;margin:14px auto 0;font-size:calc(1.1rem*var(--escala))}
+#detalhes p{margin:8px 0;font-size:inherit}
+#detalhes .tag{font-size:calc(.85rem*var(--escala))}
+
+/* Roteiro */
+#lista{padding-left:26px;margin:8px 0 0}
+#lista li{padding:8px 10px;border-radius:8px;cursor:pointer;margin:2px 0}
+#lista li:hover{background:var(--sage-l)}
+#lista li.atual{background:var(--pet);color:#fff}
+#lista .lt{font-size:.72rem;opacity:.85;margin-right:6px;text-transform:uppercase;letter-spacing:.4px}
+#lista small{opacity:.85;margin-left:6px}
+
+@media (max-width:600px){
+ .relogio{font-size:calc(3.6rem*var(--escala))}
+ .ctrl button{flex:1 1 45%}
+}

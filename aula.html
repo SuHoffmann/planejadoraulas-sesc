@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo Aula - SESC</title>
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body class="aula">
+<header>
+ <div class="brand">
+  <span class="logo-box"><img src="logo-sesc.png" alt="Logo do Sesc" onerror="this.parentNode.style.display='none'"></span>
+  <h1>Modo Aula</h1>
+ </div>
+</header>
+<main>
+
+ <!-- Mensagem quando não há plano salvo -->
+ <div id="semDados" class="card alert hidden">
+  <h2>Nenhum plano encontrado</h2>
+  <p>Volte ao planejador, gere um plano de aula e clique em <b>▶ Modo Aula (tela cheia)</b>.</p>
+  <button type="button" onclick="location.href='index.html'">Ir para o planejador</button>
+ </div>
+
+ <div id="app" class="hidden">
+  <!-- Informações da aula e controles de exibição -->
+  <div class="card topo">
+   <p id="info1"></p>
+   <p id="info2"></p>
+   <p id="info3"></p>
+   <div class="ctrl-topo">
+    <button type="button" class="mini sec" id="btnTela">⛶ Tela cheia</button>
+    <button type="button" class="mini sec" id="btnMenos">A−</button>
+    <button type="button" class="mini sec" id="btnMais">A+</button>
+    <label class="opt"><input type="checkbox" id="optSom" checked> Som</label>
+    <label class="opt"><input type="checkbox" id="optAuto"> Avançar automático</label>
+    <button type="button" class="mini" id="btnVoltar">← Voltar ao planejador</button>
+   </div>
+  </div>
+
+  <!-- Cuidados da turma (sempre à vista) -->
+  <details class="card alert" id="cuidados" open>
+   <summary>⚠ Cuidados da turma</summary>
+   <ul id="listaAlertas"></ul>
+   <p class="nota">Apoio didático: não substitui a avaliação e a supervisão presencial do profissional habilitado. Interrompa diante de dor.</p>
+  </details>
+
+  <!-- Etapa atual -->
+  <div class="card palco">
+   <span id="tipo" class="etapa-tipo"></span>
+   <p class="contagem" id="contagem"></p>
+   <h2 id="nome"></h2>
+   <div class="relogio" id="relogio">00:00</div>
+   <div class="barra"><span id="prog"></span></div>
+   <div class="ctrl">
+    <button type="button" class="sec" id="btnAnt">◀ Anterior</button>
+    <button type="button" id="btnPlay">▶ Iniciar</button>
+    <button type="button" class="sec" id="btnReset">↺ Reiniciar etapa</button>
+    <button type="button" class="sec" id="btnProx">Próximo ▶</button>
+   </div>
+   <p class="prox" id="prox"></p>
+   <div id="detalhes"></div>
+  </div>
+
+  <!-- Roteiro completo -->
+  <div class="card">
+   <h3>Roteiro da aula (clique para ir direto a uma etapa)</h3>
+   <ol id="lista"></ol>
+  </div>
+ </div>
+</main>
+<script src="aula.js"></script>
+</body>
+</html>
